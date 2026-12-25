@@ -1,0 +1,68 @@
+:root {
+  --sfondo: #ff9e78;
+  --inchiostro: #3a1410;
+  --bot: #fff;
+  --utente: #1f5b3c;
+  --polpa: #ffe08a;
+  --buccia: #c93822;
+  --raggio: 22px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column; height: 100dvh;
+  background: var(--sfondo); color: var(--inchiostro);
+  font: 400 1.0625rem/1.4 "Bricolage Grotesque", system-ui, sans-serif;
+}
+header, main, form { width: 100%; max-width: 640px; margin-inline: auto; padding-inline: 16px; }
+header { display: flex; align-items: center; gap: 10px; padding-block: 12px; }
+h1 { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; }
+.pesca { width: 48px; height: 48px; }
+.pensa .pesca { animation: ballonzola .7s ease-in-out infinite alternate; }
+
+main {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 8px; padding-block: 8px 16px;
+}
+main > :first-child { margin-top: auto; }
+.msg {
+  max-width: 85%; margin: 0; padding: 11px 16px; border-radius: var(--raggio);
+  white-space: pre-wrap; overflow-wrap: anywhere; flex-shrink: 0;
+  animation: entra .25s ease-out;
+}
+.bot { align-self: flex-start; background: var(--bot); border-bottom-left-radius: 5px; }
+.utente { align-self: flex-end; background: var(--utente); color: #fff; border-bottom-right-radius: 5px; }
+.elabora { margin: 0; align-self: flex-start; padding: 6px 4px; font-weight: 600; }
+
+.verdetto {
+  flex-shrink: 0; margin: 8px 0; padding: 20px; border-radius: var(--raggio);
+  background: var(--polpa); animation: entra .35s ease-out;
+}
+.verdetto p { margin: 0; }
+.verdetto .giudizio { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.verdetto .qualita { display: flex; justify-content: space-between; margin-top: 20px; font-weight: 600; }
+.barra { height: 12px; margin-top: 6px; border-radius: 6px; background: #fff; overflow: hidden; }
+.barra span { display: block; height: 100%; background: var(--buccia); border-radius: 6px; }
+.verdetto .citato { margin-top: 18px; overflow-wrap: anywhere; }
+
+.azioni { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; margin-top: 4px; }
+button {
+  min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; cursor: pointer;
+  background: var(--inchiostro); color: #fff; font: inherit; font-weight: 600;
+}
+button:disabled { opacity: .45; cursor: default; }
+.azioni .secondario { background: transparent; color: var(--inchiostro); box-shadow: inset 0 0 0 2px var(--inchiostro); }
+
+form { display: flex; align-items: flex-end; gap: 8px; padding-block: 8px max(12px, env(safe-area-inset-bottom)); }
+form[hidden] { display: none; }
+textarea {
+  flex: 1; min-width: 0; min-height: 48px; max-height: 140px; padding: 12px 18px; resize: none;
+  border: 0; border-radius: 24px; background: #fff; color: inherit; font: inherit; line-height: 24px;
+}
+textarea::placeholder { color: #85615a; opacity: 1; }
+:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 2px; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+@keyframes ballonzola { from { transform: rotate(-9deg) scale(1.04, .94); } to { transform: rotate(9deg) scale(.95, 1.06); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
