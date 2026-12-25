@@ -3,33 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ff9e78">
+  <meta name="theme-color" content="#262624">
   <title>AI slop, la pesca magica</title>
-  <meta name="description" content="Scrivi un prompt, pesca un regalo, scopri quanto è colpa tua.">
+  <meta name="description" content="Scrivi un prompt, ricevi un regalo, scopri quanto è colpa tua.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <svg class="pesca" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M33 15c3-9 12-12 20-9-2 8-11 12-20 9z" fill="#1f5b3c"/>
-      <path d="M32 17c13-9 27 1 25 18-1 11-8 17-11 18-1 5-4 8-6 3-3 2-6 2-9 1-2 6-7 5-7-1C12 53 6 44 7 33c1-16 14-24 25-16z" fill="#f2553d"/>
-      <path d="M32 17c-5 8-5 16-1 23" fill="none" stroke="#a82e22" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="21" cy="34" r="3.5" fill="#3a1410"/><circle cx="43" cy="31" r="5" fill="#3a1410"/>
-      <path d="M24 45c5 4 12 3 16-2" fill="none" stroke="#3a1410" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    <h1>AI slop</h1>
+    <h1><button type="button" id="azzera" title="Azzera la partita">AI slop</button></h1>
   </header>
   <main id="chat" role="log" aria-live="polite" aria-label="Conversazione con AI slop"></main>
   <form id="modulo" autocomplete="off">
-    <label class="nascosto" for="campo" id="etichetta">Il tuo prompt</label>
-    <textarea id="campo" rows="1" maxlength="400"></textarea>
-    <button type="submit">Invia</button>
+    <label class="nascosto" for="campo" id="etichetta">Il tuo nome</label>
+    <textarea id="campo" rows="1"></textarea>
+    <button type="submit" aria-label="Invia">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+    </button>
   </form>
+  <p class="nota">AI slop può sbagliare. Di solito lo fa.</p>
   <noscript>Per giocare serve JavaScript attivo.</noscript>
   <script src="regali.js"></script>
+  <script src="valuta.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
