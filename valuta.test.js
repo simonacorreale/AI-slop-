@@ -10,8 +10,16 @@ assert(valuta("Un drone") < 20);
 assert(valuta(ottimo.toUpperCase()) < valuta(ottimo));
 assert(valuta("drone drone drone drone drone") < valuta("Un drone"));
 assert.equal(valuta("🎁"), 0);
+assert.equal(valuta((ottimo + ". ").repeat(50)), valuta(ottimo)); // un testo lungo non è penalizzato
 assert.equal(valuta("Un libro per piacere"), valuta("Un libro per favore"));
 assert(valuta("Un tè perché ho freddo") > valuta("Un tè quando ho freddo"));
+
+// Commenti: gruppo giusto e nessuna ripetizione finché ci sono frasi.
+const commento = (...prompt) => commenta(prompt.map(p => ({ prompt: p })));
+assert.equal(commento("Un drone"), COMMENTI[0].frasi[0]);
+assert.equal(commento(ottimo), COMMENTI[3].frasi[0]);
+assert.equal(commento("Un drone", ottimo, "Un drone"), COMMENTI[0].frasi[1]);
+assert.equal(commento(...Array(6).fill("Un drone")), COMMENTI[0].frasi[0]);
 
 // L'ultimo a scrivere vince il pacchetto migliore se il suo prompt è il migliore.
 const giocatori = Array.from({ length: 9 }, (_, i) => ({ nome: "G" + i, prompt: "Un drone" }));

@@ -15,6 +15,36 @@ const REGALI = {
   10: { fascia: 2, frase: "Ti terrà occupato per ore. Poi lo poserai su una mensola, dicendo che l'avevi quasi finito." }
 };
 
+/* Risposta a ogni prompt: vale il gruppo con il "da" più alto raggiunto dal punteggio.
+   Le frasi non svelano i criteri, altrimenti chi scrive dopo è avvantaggiato. */
+const COMMENTI = [
+  { da: 0, frasi: [
+    "Ho letto il tuo prompt due volte, sperando di aver capito male.",
+    "Ho visto password scritte con più sentimento.",
+    "Tecnicamente è un prompt. Tecnicamente.",
+    "Ho chiesto un parere a un'altra AI. Si è spenta.",
+    "Lo userò come esempio. Non dirò di cosa."
+  ] },
+  { da: 10, frasi: [
+    "Si intravede un'idea. Molto in lontananza.",
+    "Ho capito cosa vuoi. Non ho capito se ci tieni.",
+    "Un prompt coraggioso: hai lasciato a me tutto il lavoro.",
+    "Ci sono margini di miglioramento. Soprattutto margini.",
+    "Apprezzo la fiducia nella mia immaginazione. È mal riposta."
+  ] },
+  { da: 30, frasi: [
+    "Niente male. Quasi quasi ti rispondo sul serio.",
+    "Un prompt dignitoso. Lo dico raramente e controvoglia.",
+    "Si può lavorare con questo. Non io, ma qualcuno sì.",
+    "Buono. Ora sai come ci si sente a essere sopra la media."
+  ] },
+  { da: 70, frasi: [
+    "Ottimo prompt. Sospetto che te l'abbia scritto un'altra AI.",
+    "Impeccabile. Mi hai tolto la scusa che uso di solito.",
+    "Prompt eccellente. Se il regalo sarà brutto, dovrò inventarmi un'altra colpa."
+  ] }
+];
+
 /* Frasi della finta elaborazione: ne escono alcune a caso ogni volta. */
 const ELABORAZIONI = [
   "Sto ragionando…",

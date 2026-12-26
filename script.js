@@ -50,7 +50,6 @@ function preparaCampo() {
   modulo.hidden = false;
   etichetta.textContent = nome ? "Il tuo prompt" : "Il tuo nome";
   campo.placeholder = nome ? "Scrivi il tuo prompt" : "Scrivi il tuo nome";
-  campo.maxLength = nome ? 400 : 30;
   chat.scrollTop = chat.scrollHeight;
 }
 
@@ -82,10 +81,12 @@ async function riceviPrompt(testo) {
   stato.giocatori.push({ nome, prompt: testo });
   salva();
   modulo.hidden = true;
-  await elabora(mescola(ELABORAZIONI).slice(0, 2));
-  bot("Prompt ricevuto, " + nome + ". Il verdetto arriva quando avranno scritto tutti.");
+  await elabora([mescola(ELABORAZIONI)[0], "Valuto il tuo prompt…"]);
+  bot("Qualità del prompt: " + valuta(testo) + "%.");
+  bot(commenta(stato.giocatori));
+  bot("Il tuo pacchetto lo scopri alla fine, " + nome + ", quando avranno scritto tutti.");
   if (stato.giocatori.length === TOTALE) proponiClassifica();
-  else aggiungi(pulsante("Passa al prossimo", prossimo));
+  else aggiungi(pulsante("Passa al prossimo giocatore", prossimo));
 }
 
 function proponiClassifica() {

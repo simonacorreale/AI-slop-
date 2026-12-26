@@ -16,9 +16,16 @@ function valuta(testo) {
   if (VINCOLI.test(t)) punti += 15;
   if (GENTILEZZA.test(t)) punti += 10;
   if (testo.length > 3 && testo === testo.toUpperCase() && testo !== testo.toLowerCase()) punti -= 10;
-  if (parole.length > 3 && distinte.length < parole.length * 0.6) punti -= 10;
+  if (parole.length > 3 && distinte.length < 12 && distinte.length < parole.length * 0.6) punti -= 10;
   if (A_CASO.test(t)) punti -= 10;
   return Math.max(0, Math.round(punti));
+}
+
+// Commento all'ultimo prompt: dentro un gruppo le frasi si alternano, così due vicini non ricevono la stessa.
+function commenta(giocatori) {
+  const gruppi = giocatori.map(g => COMMENTI.findLast(c => valuta(g.prompt) >= c.da));
+  const gruppo = gruppi.at(-1);
+  return gruppo.frasi[(gruppi.filter(x => x === gruppo).length - 1) % gruppo.frasi.length];
 }
 
 function mescola(lista) {
